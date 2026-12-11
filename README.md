@@ -1,4 +1,6 @@
-# Emotion Detector – Watson NLP and Flask
+# Final project
+
+## Emotion Detector – Watson NLP and Flask
 
 An IBM Skills Network final project that recognizes anger, disgust, fear, joy and sadness using the Watson NLP emotion prediction service.
 

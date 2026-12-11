@@ -15,20 +15,26 @@ def render_index_page():
 
 @app.route("/emotionDetector")
 def detect_emotion():
-    """Analyze text and return formatted emotion scores or an error message."""
-    text = request.args.get("textToAnalyze", "")
+    """Analyze text and handle blank or invalid input."""
+    text_to_analyze = request.args.get("textToAnalyze", "")
+    if not text_to_analyze.strip():
+        return "Invalid text! Please try again!"
+
     try:
-        result = emotion_detector(text)
+        response = emotion_detector(text_to_analyze)
     except (RequestException, KeyError, IndexError, ValueError):
         return "Emotion detection service is unavailable. Please try again.", 502
-    if result["dominant_emotion"] is None:
+
+    dominant_emotion = response["dominant_emotion"]
+    if dominant_emotion is None:
         return "Invalid text! Please try again!"
+
     return (
         f"For the given statement, the system response is "
-        f"'anger': {result['anger']}, 'disgust': {result['disgust']}, "
-        f"'fear': {result['fear']}, 'joy': {result['joy']} and "
-        f"'sadness': {result['sadness']}. "
-        f"The dominant emotion is {result['dominant_emotion']}."
+        f"'anger': {response['anger']}, 'disgust': {response['disgust']}, "
+        f"'fear': {response['fear']}, 'joy': {response['joy']} and "
+        f"'sadness': {response['sadness']}. "
+        f"The dominant emotion is {dominant_emotion}."
     )
 
 
