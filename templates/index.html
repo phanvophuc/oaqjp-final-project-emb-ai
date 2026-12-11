@@ -1,32 +1,19 @@
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-    <script src="./static/mywebscript.js"></script>
-    <style>
-        .center-heading {
-            text-align: center;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NLP - Emotion Detection</title>
+<script src="{{ url_for('static', filename='mywebscript.js') }}" defer></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:#213447;font:16px/1.6 system-ui,sans-serif}main{max-width:850px;margin:7vh auto;padding:36px;background:white;border-radius:12px;border:1px solid #d7e1eb;box-shadow:0 8px 24px #19354d0c}h1{text-align:center;font-size:2rem;margin-top:0}label,h2{display:block;font-size:1.15rem;font-weight:650;margin:22px 0 12px}textarea{width:100%;min-height:110px;border:1px solid #a4b6c7;border-radius:6px;padding:12px;font:inherit;resize:vertical}button{background:#225b91;color:white;border:0;border-radius:6px;padding:12px 20px;font:inherit;cursor:pointer;margin-top:18px}#system_response{background:#edf4fa;min-height:75px;border-radius:6px;padding:18px;overflow-wrap:anywhere}@media(max-width:600px){main{margin:16px;padding:22px}}
+</style>
 </head>
-<body>
-    <div class="card">
-        <div class="card-body">
-            <h1 class="center-heading">NLP - Emotion Detection</h1> 
-            <div style="padding: 25px 25px 25px 25px;">
-            <h2 class="mb-3">
-                <label class="form-label">Please enter the text to be analyzed</label>
-                <input type="textarea" class="form-control" id="textToAnalyze">
-            </h2>
-
-            <div style="padding: 25px 25px 25px 25px;">
-                <button onclick="RunSentimentAnalysis()" class="btn btn-secondary">Run Sentiment Analysis</button>
-            </div>
-            <div style="padding: 25px 25px 25px 25px;"></div>
-            <h2 class="mb-3">
-                <label class="form-label">Result of Emotion Detection</label>
-            </h2>
-
-            <div id="system_response" style="padding: 25px 25px 25px 25px;"></div>
-        </div>
-    </div>
-</body>
+<body><main>
+<h1>NLP - Emotion Detection</h1>
+<label for="textToAnalyze">Please enter the text to be analyzed</label>
+<textarea id="textToAnalyze" placeholder="Enter an English statement"></textarea>
+<button type="button" onclick="RunSentimentAnalysis()">Run Sentiment Analysis</button>
+<h2>Result of Emotion Detection</h2>
+<div id="system_response" role="status" aria-live="polite"></div>
+</main></body></html>
